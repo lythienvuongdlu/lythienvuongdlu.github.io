@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hai bạn hợp nhau bao nhiêu %? 💞</title>
+<meta name="description" content="Nhập ngày sinh để xem hai bạn hợp nhau bao nhiêu % theo cung hoàng đạo, con giáp và số chủ đạo.">
+<meta property="og:title" content="Hai bạn hợp nhau bao nhiêu %? 💞">
+<meta property="og:description" content="Bạn được rủ ghép đôi! Nhập ngày sinh để xem kết quả – theo cung hoàng đạo, con giáp và số chủ đạo.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#140f2e">
+<!-- Sinh bởi tool/build_ghep_doi_web.py từ site/ghep_doi_template.html – đừng sửa trực tiếp file index.html -->
+<style>
+  :root {
+    --bg: #140f2e; --bg2: #2a1650; --card: rgba(255,255,255,.07); --line: rgba(255,255,255,.14);
+    --text: #f6f2ff; --muted: #b9b0d6; --gold: #ffc861; --pink: #ff7eb6; --violet: #9b7bff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; color: var(--text); background: var(--bg);
+    background-image: radial-gradient(120% 70% at 50% 0%, var(--bg2) 0%, var(--bg) 70%);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+  }
+  main { max-width: 460px; margin: 0 auto; }
+  h1 { font-size: 24px; line-height: 1.25; margin: 8px 0 6px; text-align: center; }
+  .sub { color: var(--muted); text-align: center; margin: 0 0 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
+  .hero { text-align: center; font-size: 46px; line-height: 1; margin-top: 6px; }
+  label { display: block; font-weight: 700; font-size: 14px; margin: 0 0 6px; }
+  .hint { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+  input {
+    width: 100%; font: inherit; color: var(--text); background: rgba(0,0,0,.25);
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
+    color-scheme: dark;
+  }
+  input:focus { outline: 2px solid var(--violet); border-color: transparent; }
+  .who { font-size: 13px; color: var(--gold); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; }
+  button, .btn {
+    display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer;
+    font: 800 16px/1.2 inherit; font-family: inherit; color: #1b1030; border: 0; border-radius: 14px; padding: 15px;
+    background: linear-gradient(90deg, var(--gold), var(--pink));
+  }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 700; margin-top: 10px; }
+  .err { color: #ff9d9d; font-size: 14px; margin: -6px 0 12px; min-height: 1em; }
+  .pair { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .person { flex: 1; text-align: center; min-width: 0; }
+  .person .g { font-size: 34px; line-height: 1.1; }
+  .person .n { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ring { width: 132px; height: 132px; flex: none; }
+  .ring text { fill: var(--text); font-weight: 800; }
+  .verdict { text-align: center; font-size: 22px; font-weight: 800; margin: 12px 0 2px; }
+  .rows { margin-top: 12px; }
+  .row { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+  .row .l { flex: 1; min-width: 0; }
+  .row .v { color: var(--muted); font-size: 13px; }
+  .row .s { color: var(--gold); font-weight: 800; }
+  .lock { color: var(--muted); font-size: 14px; text-align: center; margin: 12px 0 14px; }
+  .note { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+  .note a { color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero" aria-hidden="true">💞</div>
+  <h1 id="title">Hai bạn hợp nhau bao nhiêu %?</h1>
+  <p class="sub" id="subtitle">Nhập ngày sinh để xem theo cung hoàng đạo, con giáp và số chủ đạo.</p>
+
+  <form class="card" id="form" novalidate>
+    <div id="senderBox" hidden>
+      <p class="who">Người thứ nhất</p>
+      <label for="n1">Họ tên</label>
+      <input id="n1" autocomplete="off" maxlength="40" placeholder="Nguyễn Văn An">
+      <label for="d1">Ngày sinh</label>
+      <input id="d1" type="date" min="1900-01-01">
+      <p class="who">Bạn</p>
+    </div>
+    <label for="n2">Họ tên của bạn <span class="hint">– đủ họ tên để tính số chủ đạo</span></label>
+    <input id="n2" autocomplete="name" maxlength="40" placeholder="Nguyễn Thị Lan">
+    <label for="d2">Ngày sinh của bạn <span class="hint">(dương lịch)</span></label>
+    <input id="d2" type="date" min="1900-01-01">
+    <p class="err" id="err" role="alert"></p>
+    <button type="submit">Xem kết quả 💞</button>
+  </form>
+
+  <section class="card" id="result" hidden aria-live="polite">
+    <div class="pair">
+      <div class="person"><div class="g" id="ga"></div><div class="n" id="na"></div></div>
+      <svg class="ring" viewBox="0 0 120 120" role="img" id="ring">
+        <defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#ffc861"/><stop offset="1" stop-color="#ff7eb6"/></linearGradient></defs>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/>
+        <circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="url(#gr)" stroke-width="10" stroke-linecap="round"
+                transform="rotate(-90 60 60)" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+        <text id="pct" x="60" y="70" text-anchor="middle" font-size="30"></text>
+      </svg>
+      <div class="person"><div class="g" id="gb"></div><div class="n" id="nb"></div></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <div class="rows" id="rows"></div>
+    <p class="lock">🔒 Lời giải từng phần và cách để hai bạn hợp nhau hơn có trong app <b>Bói Ngày Sinh &amp; Lịch Âm Cả Nhà</b>.</p>
+    <a class="btn" id="open" href="#">Mở app xem lời giải</a>
+    <a class="btn ghost" id="install" href="#">Chưa có app? Tải miễn phí trên Google Play</a>
+    <p class="note" id="iosNote" hidden>App hiện chỉ có trên Android.</p>
+  </section>
+
+  <p class="note">Chỉ mang tính tham khảo cho vui 😉<br>
+    Tên và ngày sinh chỉ nằm trong link, không gửi về máy chủ nào.
+    · <a href="https://lythienvuongdlu.github.io/giadinhviet-privacy/">Quyền riêng tư</a></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var DATA = {"zodiac":[["aries","Bạch Dương","03-21","04-19"],["taurus","Kim Ngưu","04-20","05-20"],["gemini","Song Tử","05-21","06-21"],["cancer","Cự Giải","06-22","07-22"],["leo","Sư Tử","07-23","08-22"],["virgo","Xử Nữ","08-23","09-22"],["libra","Thiên Bình","09-23","10-23"],["scorpio","Bọ Cạp","10-24","11-21"],["sagittarius","Nhân Mã","11-22","12-21"],["capricorn","Ma Kết","12-22","01-19"],["aquarius","Bảo Bình","01-20","02-18"],["pisces","Song Ngư","02-19","03-20"]],"chi":[["rat","Tý"],["ox","Sửu"],["tiger","Dần"],["cat","Mão"],["dragon","Thìn"],["snake","Tỵ"],["horse","Ngọ"],["goat","Mùi"],["monkey","Thân"],["rooster","Dậu"],["dog","Tuất"],["pig","Hợi"]],"score":{"zodiac":{"aries|aries":72,"aries|taurus":62,"aries|gemini":83,"aries|cancer":53,"aries|leo":82,"aries|virgo":57,"aries|libra":70,"aries|scorpio":57,"aries|sagittarius":85,"aries|capricorn":58,"aquarius|aries":77,"aries|pisces":57,"taurus|taurus":78,"gemini|taurus":57,"cancer|taurus":83,"leo|taurus":60,"taurus|virgo":85,"libra|taurus":62,"scorpio|taurus":68,"sagittarius|taurus":52,"capricorn|taurus":87,"aquarius|taurus":52,"pisces|taurus":77,"gemini|gemini":73,"cancer|gemini":57,"gemini|leo":78,"gemini|virgo":63,"gemini|libra":85,"gemini|scorpio":53,"gemini|sagittarius":77,"capricorn|gemini":53,"aquarius|gemini":85,"gemini|pisces":55,"cancer|cancer":73,"cancer|leo":63,"cancer|virgo":78,"cancer|libra":57,"cancer|scorpio":83,"cancer|sagittarius":50,"cancer|capricorn":73,"aquarius|cancer":50,"cancer|pisces":83,"leo|leo":70,"leo|virgo":62,"leo|libra":80,"leo|scorpio":60,"leo|sagittarius":83,"capricorn|leo":58,"aquarius|leo":68,"leo|pisces":55,"virgo|virgo":77,"libra|virgo":62,"scorpio|virgo":80,"sagittarius|virgo":52,"capricorn|virgo":87,"aquarius|virgo":57,"pisces|virgo":68,"libra|libra":72,"libra|scorpio":58,"libra|sagittarius":77,"capricorn|libra":58,"aquarius|libra":85,"libra|pisces":58,"scorpio|scorpio":70,"sagittarius|scorpio":53,"capricorn|scorpio":83,"aquarius|scorpio":52,"pisces|scorpio":82,"sagittarius|sagittarius":75,"capricorn|sagittarius":57,"aquarius|sagittarius":82,"pisces|sagittarius":57,"capricorn|capricorn":78,"aquarius|capricorn":60,"capricorn|pisces":73,"aquarius|aquarius":77,"aquarius|pisces":58,"pisces|pisces":68},"chi":{"rat|rat":73,"ox|rat":85,"rat|tiger":67,"cat|rat":52,"dragon|rat":90,"rat|snake":67,"horse|rat":40,"goat|rat":48,"monkey|rat":90,"rat|rooster":52,"dog|rat":67,"pig|rat":67,"ox|ox":73,"ox|tiger":67,"cat|ox":67,"dragon|ox":52,"ox|snake":90,"horse|ox":48,"goat|ox":40,"monkey|ox":67,"ox|rooster":90,"dog|ox":52,"ox|pig":67,"tiger|tiger":73,"cat|tiger":67,"dragon|tiger":67,"snake|tiger":48,"horse|tiger":90,"goat|tiger":67,"monkey|tiger":40,"rooster|tiger":67,"dog|tiger":90,"pig|tiger":85,"cat|cat":73,"cat|dragon":48,"cat|snake":67,"cat|horse":52,"cat|goat":90,"cat|monkey":67,"cat|rooster":40,"cat|dog":85,"cat|pig":90,"dragon|dragon":58,"dragon|snake":67,"dragon|horse":67,"dragon|goat":67,"dragon|monkey":90,"dragon|rooster":85,"dog|dragon":40,"dragon|pig":67,"snake|snake":73,"horse|snake":67,"goat|snake":67,"monkey|snake":85,"rooster|snake":90,"dog|snake":67,"pig|snake":40,"horse|horse":58,"goat|horse":85,"horse|monkey":67,"horse|rooster":67,"dog|horse":90,"horse|pig":67,"goat|goat":73,"goat|monkey":67,"goat|rooster":67,"dog|goat":52,"goat|pig":90,"monkey|monkey":73,"monkey|rooster":67,"dog|monkey":67,"monkey|pig":48,"rooster|rooster":58,"dog|rooster":48,"pig|rooster":67,"dog|dog":73,"dog|pig":67,"pig|pig":58},"life":{"1|1":67,"1|2":77,"1|3":78,"1|4":63,"1|5":80,"1|6":67,"1|7":78,"1|8":68,"1|9":73,"2|2":77,"2|3":70,"2|4":83,"2|5":55,"2|6":78,"2|7":65,"2|8":80,"2|9":73,"3|3":72,"3|4":60,"3|5":77,"3|6":80,"3|7":60,"3|8":65,"3|9":80,"4|4":78,"4|5":52,"4|6":77,"4|7":75,"4|8":82,"4|9":60,"5|5":68,"5|6":57,"5|7":77,"5|8":67,"5|9":70,"6|6":75,"6|7":58,"6|8":73,"6|9":82,"7|7":72,"7|8":60,"7|9":70,"8|8":68,"8|9":63,"9|9":73}},"tet0":1900,"tet":[131,219,208,128,216,204,125,213,202,122,210,130,218,206,126,214,203,123,211,201,220,208,128,216,205,124,213,202,123,210,130,217,206,126,214,203,124,211,131,219,208,127,215,205,125,213,202,122,210,129,217,206,127,214,203,124,212,131,218,208,128,215,205,125,213,201,121,209,129,216,206,127,215,203,123,211,131,218,207,128,216,205,125,213,202,121,209,129,217,206,127,215,204,123,210,131,219,207,128,216,205,124,212,201,122,209,129,217,207,126,214,203,123,210,131,219,208,128,216,205,125,212,201,122,210,129,217,206,126,213,202,123,211,131,219,208,128,215,204,124,212,201,122,210,130,217,206,126,214,202,123,211,201,218,208,128,215,204,124,212,202,121,209,129,217,205,126,214,203,123,211,131,219,207,127,215,205,124,212,202,122,209,129,217,206,126,214,203,124,210,130,218,207,127,215,205,125,212,201,121,209]};
+  var PKG = 'saokhue.vseldon.boingaysinh';
+  var ZG = { aries: '♈', taurus: '♉', gemini: '♊', cancer: '♋', leo: '♌', virgo: '♍', libra: '♎',
+    scorpio: '♏', sagittarius: '♐', capricorn: '♑', aquarius: '♒', pisces: '♓' };
+  var CG = { rat: '🐀', ox: '🐂', tiger: '🐅', cat: '🐈', dragon: '🐉', snake: '🐍', horse: '🐎',
+    goat: '🐐', monkey: '🐒', rooster: '🐓', dog: '🐕', pig: '🐖' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function clean(s) { s = String(s || '').trim().replace(/\s+/g, ' '); return s.length > 40 ? s.slice(0, 40).trim() : s; }
+  function shortName(s) { var p = clean(s).split(' '); return p[p.length - 1] || 'Bạn'; }
+
+  // Ngày "YYYY-M-D" hoặc "YYYY-MM-DD" → {y,m,d}; null nếu không có thật hoặc ở tương lai.
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3], dt = new Date(y, mo - 1, d);
+    if (y < 1900 || dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d || dt > new Date()) return null;
+    return { y: y, m: mo, d: d };
+  }
+  function ymd(x) { return x.y + '-' + x.m + '-' + x.d; }
+
+  function md(s) { var p = s.split('-'); return +p[0] * 100 + +p[1]; }
+  function zodiacOf(x) {
+    var v = x.m * 100 + x.d;
+    for (var i = 0; i < DATA.zodiac.length; i++) {
+      var z = DATA.zodiac[i], f = md(z[2]), t = md(z[3]);
+      if (f <= t ? (v >= f && v <= t) : (v >= f || v <= t)) return z;
+    }
+    return null;
+  }
+  // Con giáp theo năm âm lịch: sinh trước Tết thì thuộc năm trước (giống app).
+  function chiOf(x) {
+    var tet = DATA.tet[x.y - DATA.tet0];
+    if (tet == null) return null;
+    var ly = x.m * 100 + x.d < tet ? x.y - 1 : x.y;
+    return DATA.chi[(ly + 8) % 12];
+  }
+  // Số chủ đạo từ họ tên (Pythagoras, bỏ dấu) – giống app.
+  function lifePath(name) {
+    var t = 'ajsbktcludmvenwfoxgpyhqzir', s = 0;
+    var plain = String(name).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+    for (var i = 0; i < plain.length; i++) { var k = t.indexOf(plain[i]); if (k >= 0) s += Math.floor(k / 3) + 1; }
+    if (!s) return null;
+    return String(s % 9 || 9);
+  }
+  function score(table, a, b) { return DATA.score[table][[a, b].sort().join('|')]; }
+  function verdict(s) { return s >= 80 ? 'Rất hợp nhau' : s >= 65 ? 'Khá hợp' : s >= 50 ? 'Cần cố gắng' : 'Nhiều thử thách'; }
+
+  function compute(a, b) {
+    var parts = [], za = zodiacOf(a.d), zb = zodiacOf(b.d), ca = chiOf(a.d), cb = chiOf(b.d);
+    var la = lifePath(a.n), lb = lifePath(b.n);
+    if (za && zb) parts.push(['✨', 'Cung hoàng đạo', ZG[za[0]] + ' ' + za[1] + '  +  ' + ZG[zb[0]] + ' ' + zb[1], score('zodiac', za[0], zb[0])]);
+    if (ca && cb) parts.push(['🏮', 'Con giáp', CG[ca[0]] + ' ' + ca[1] + '  +  ' + CG[cb[0]] + ' ' + cb[1], score('chi', ca[0], cb[0])]);
+    if (la && lb) parts.push(['🔢', 'Số chủ đạo', 'Số ' + la + '  +  Số ' + lb, score('life', la, lb)]);
+    parts = parts.filter(function (p) { return typeof p[3] === 'number'; });
+    var total = parts.length ? Math.round(parts.reduce(function (s, p) { return s + p[3]; }, 0) / parts.length) : null;
+    return { parts: parts, total: total, za: za, zb: zb };
+  }
+
+  // Dữ liệu người rủ nằm sau dấu # (không gửi lên máy chủ).
+  var q = new URLSearchParams(location.hash.slice(1));
+  var sender = clean(q.get('n')) && parseDate(q.get('d')) ? { n: clean(q.get('n')), d: parseDate(q.get('d')) } : null;
+  if (sender) {
+    $('title').textContent = shortName(sender.n) + ' rủ bạn ghép đôi 💞';
+    $('subtitle').textContent = 'Nhập tên và ngày sinh của bạn để xem hai bạn hợp nhau bao nhiêu %.';
+  } else {
+    $('senderBox').hidden = false;
+  }
+  var today = new Date();
+  var max = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  $('d1').max = $('d2').max = max;
+
+  var android = /Android/i.test(navigator.userAgent), ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  function links(a, b) {
+    var p = 'n=' + encodeURIComponent(a.n) + '&d=' + ymd(a.d) + '&n2=' + encodeURIComponent(b.n) + '&d2=' + ymd(b.d);
+    var play = 'https://play.google.com/store/apps/details?id=' + PKG + '&referrer=' + encodeURIComponent('ghepdoi=1&' + p);
+    var intent = 'intent://ghep-doi?' + p + '#Intent;scheme=boingaysinh;package=' + PKG +
+      ';S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+    return { play: play, open: android ? intent : play };
+  }
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('err'), a = sender;
+    if (!a) {
+      a = { n: clean($('n1').value), d: parseDate($('d1').value) };
+      if (!a.n || !a.d) { err.textContent = 'Nhập tên và ngày sinh của người thứ nhất nhé.'; return; }
+    }
+    var b = { n: clean($('n2').value), d: parseDate($('d2').value) };
+    if (!b.n) { err.textContent = 'Nhập tên của bạn nhé.'; $('n2').focus(); return; }
+    if (!b.d) { err.textContent = 'Chọn ngày sinh của bạn (không quá hôm nay).'; $('d2').focus(); return; }
+    err.textContent = '';
+
+    var r = compute(a, b);
+    $('ga').textContent = r.za ? ZG[r.za[0]] : '🙂';
+    $('gb').textContent = r.zb ? ZG[r.zb[0]] : '🙂';
+    $('na').textContent = shortName(a.n);
+    $('nb').textContent = shortName(b.n);
+    var s = r.total == null ? 0 : r.total;
+    $('pct').textContent = r.total == null ? '?' : s + '%';
+    $('ring').setAttribute('aria-label', 'Hợp nhau ' + s + '%');
+    $('arc').setAttribute('stroke-dashoffset', String(314.16 * (1 - s / 100)));
+    $('verdict').textContent = r.total == null ? 'Chưa tính được' : verdict(s);
+    var rows = $('rows');
+    rows.textContent = '';
+    r.parts.forEach(function (p) {
+      var row = document.createElement('div'); row.className = 'row';
+      var em = document.createElement('span'); em.textContent = p[0];
+      var l = document.createElement('div'); l.className = 'l';
+      var t = document.createElement('div'); t.textContent = p[1];
+      var v = document.createElement('div'); v.className = 'v'; v.textContent = p[2];
+      var sc = document.createElement('span'); sc.className = 's'; sc.textContent = p[3] + '%';
+      l.appendChild(t); l.appendChild(v); row.appendChild(em); row.appendChild(l); row.appendChild(sc);
+      rows.appendChild(row);
+    });
+    var L = links(a, b);
+    $('open').href = L.open;
+    $('install').href = L.play;
+    $('open').hidden = ios;
+    $('install').hidden = ios;
+    $('iosNote').hidden = !ios;
+    $('result').hidden = false;
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>
